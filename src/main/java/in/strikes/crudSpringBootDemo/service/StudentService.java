@@ -36,4 +36,31 @@ public class StudentService {
         List<Student> studentList = studentRepository.findAll();
         return studentList;
     }
+
+    public Student updateStudent(Long id, Student studentReq){
+        Optional<Student> existingStudent = studentRepository.findById(id);
+
+        if(existingStudent.isEmpty()){
+            return null;
+        }
+
+        Student studentResp = existingStudent.get();
+
+        studentResp.setAge(studentReq.getAge());
+        studentResp.setEmail(studentReq.getEmail());
+        studentResp.setName(studentReq.getName());
+        studentResp.setRollNo(studentReq.getRollNo());
+        studentResp.setSubject(studentReq.getSubject());
+
+        return studentRepository.save(studentResp);
+    }
+
+    public Boolean deleteStudent(Long id){
+        if(!studentRepository.existsById(id)){
+            return false;
+        }
+
+        studentRepository.deleteById(id);
+        return true;
+    }
 }
